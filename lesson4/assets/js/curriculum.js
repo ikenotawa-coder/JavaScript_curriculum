@@ -11,8 +11,17 @@
 // L4-S1-3:
 // "active"と"inactive"の文字列を比較し、同じでないかを判定して結果をコンソールに表示する。
 // ===================================
-function L4_S1() {}
-L4_S1();
+function logComparisonResults() {
+    // L4-S1-1
+    console.log(3 >= 2);
+
+    // L4-S1-2
+    console.log(800 < 1000);
+
+    // L4-S1-3
+    console.log("active" !== "inactive");
+}
+logComparisonResults();
 
 // ===================================
 // L4-S2-1:
@@ -27,8 +36,22 @@ L4_S1();
 // 在庫切れ状態をtrueで表す変数を用意する。
 // その値を反転した結果をコンソールに表示する。
 // ===================================
-function L4_S2() {}
-L4_S2();
+function logLogicalOperatorResults() {
+    // L4-S2-1
+    const isInStock = true;
+    const isPurchasable = true;
+    console.log(isInStock && isPurchasable);
+
+    // L4-S2-2
+    const isOnSale = true;
+    const isFreeShipping = false;
+    console.log(isOnSale || isFreeShipping);
+
+    // L4-S2-3
+    const isOutOfStock = true;
+    console.log(!isOutOfStock);
+}
+logLogicalOperatorResults();
 
 // ===================================
 // L4-S3-1:
@@ -37,8 +60,29 @@ L4_S2();
 // L4-S3-2:
 // '.js-check-s3'のチェック状態がONの場合に'.js-checkResult-s3'要素のテキストを"認証しました。"へ変更する。
 // ===================================
-function L4_S3() {}
-L4_S3();
+function setupInputAndCheckEvents() {
+    // L4-S3-1
+    const input = document.querySelector(".js-input-s3");
+    const button = document.querySelector(".js-btn-s3");
+    input.addEventListener("blur", function () {
+        if (input.value !== "") {
+            button.disabled = false;
+        } else {
+            button.disabled = true;
+        }
+    });
+
+    // L4-S3-2
+    const check = document.querySelector(".js-check-s3");
+    const checkResult = document.querySelector(".js-checkResult-s3");
+
+    check.addEventListener("change", function () {
+        if (check.checked) {
+            checkResult.textContent = "認証しました。";
+        }
+    });
+}
+setupInputAndCheckEvents();
 
 // ===================================
 // L4-S4-1:
@@ -51,8 +95,34 @@ L4_S3();
 // '.js-loginBtn-s4'にdisabledが付いている場合は'.js-statusText-s4'に"会員"と表示する。
 // '.js-logoutBtn-s4'にdisabledが付いている場合は"ゲスト"と表示する。
 // ===================================
-function L4_S4() {}
-L4_S4();
+function setupLoginStatusEvents() {
+    const area = document.querySelector(".js-area-s4");
+    const loginBtn = document.querySelector(".js-loginBtn-s4");
+    const logoutBtn = document.querySelector(".js-logoutBtn-s4");
+
+    // L4-S4-1
+    area.addEventListener("click", function (event) {
+        if (event.target === loginBtn) {
+            loginBtn.disabled = true;
+            logoutBtn.disabled = false;
+        } else {
+            loginBtn.disabled = false;
+            logoutBtn.disabled = true;
+        }
+    });
+
+    // L4-S4-2
+    const statusBtn = document.querySelector(".js-statusBtn-s4");
+    const statusText = document.querySelector(".js-statusText-s4");
+    statusBtn.addEventListener("click", function () {
+        if (loginBtn.disabled) {
+            statusText.textContent = "会員";
+        } else if (logoutBtn.disabled) {
+            statusText.textContent = "ゲスト";
+        }
+    });
+}
+setupLoginStatusEvents();
 
 // ===================================
 // L4-S5-1:
@@ -61,11 +131,37 @@ L4_S4();
 // 付与する前に他のクラスを取り除くこと。
 //
 // L4-S5-2:
-// '.js-size-s5'の選択肢の数が1サイズなら'.js-option-s5'に"Sを選択"と表示する。
-// 2サイズなら"S・Mを選択"、3サイズなら"S・M・Lを選択"と表示する。
+// '.js-size-s5'で選択されている値が"Sサイズ"なら '.js-option-s5'に"在庫わずか"と表示、
+// "Mサイズ"なら"人気商品"、"Lサイズ"なら"送料無料対象"と表示する。
 // ===================================
-function L4_S5() {}
-L4_S5();
+function setupSizeEvents() {
+    const size = document.querySelector(".js-size-s5");
+    const cart = document.querySelector(".js-cart-s5");
+    const option = document.querySelector(".js-option-s5");
+
+    size.addEventListener("change", function () {
+        // L4-S5-1
+        cart.classList.remove("is-red", "is-blue", "is-green");
+
+        if (size.value === "Sサイズ") {
+            cart.classList.add("is-red");
+        } else if (size.value === "Mサイズ") {
+            cart.classList.add("is-blue");
+        } else {
+            cart.classList.add("is-green");
+        }
+
+        // L4-S5-2
+        if (size.value === "Sサイズ") {
+            option.textContent = "在庫わずか";
+        } else if (size.value === "Mサイズ") {
+            option.textContent = "人気商品";
+        } else if (size.value === "Lサイズ") {
+            option.textContent = "送料無料対象";
+        }
+    });
+}
+setupSizeEvents();
 
 // ===================================
 // L4-S6-1:
@@ -78,7 +174,32 @@ L4_S5();
 // 要素が見つからない場合はコンソールに"要素なし"と表示して処理を止める。
 // 要素が見つかった場合は'.js-checkResult-s6'に"要素が見つかりました"と表示する。
 // ===================================
-function L4_S6() {}
+function L4_S6() {
+    // L4-S6-1
+    document
+        .querySelector(".js-submitBtn-s6")
+        .addEventListener("click", function () {
+            const input = document.querySelector(".js-input-s6");
+            const value = input.value;
+            if (!value) return;
+            document.querySelector(".js-item-s6").textContent = value;
+        });
+
+    // L4-S6-2
+    document
+        .querySelector(".js-checkBtn-s6")
+        .addEventListener("click", function () {
+            const item = document.querySelector(".js-item-s6");
+            console.log(item);
+
+            if (item.textContent == "") {
+                console.log("要素なし");
+                return;
+            }
+            document.querySelector(".js-checkResult-s6").textContent =
+                "要素が見つかりました";
+        });
+}
 L4_S6();
 
 // ===================================
