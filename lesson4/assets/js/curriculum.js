@@ -79,6 +79,8 @@ function setupInputAndCheckEvents() {
     check.addEventListener("change", function () {
         if (check.checked) {
             checkResult.textContent = "認証しました。";
+        } else {
+            checkResult.textContent = "";
         }
     });
 }
@@ -152,6 +154,8 @@ function setupSizeEvents() {
         }
 
         // L4-S5-2
+        option.textContent = "";
+
         if (size.value === "Sサイズ") {
             option.textContent = "在庫わずか";
         } else if (size.value === "Mサイズ") {
@@ -167,14 +171,14 @@ setupSizeEvents();
 // L4-S6-1:
 // '.js-submitBtn-s6'をクリックしたとき、'.js-input-s6'の値を取得する。
 // 値が空の場合は何もしない（ガード条件で処理を止める）。
-// 値がある場合のみ'.js-result-s6'に入力内容を表示する。
+// 値がある場合のみ'.js-item-s6'に入力内容を表示する。
 //
 // L4-S6-2:
 // '.js-checkBtn-s6'をクリックしたとき、'.js-item-s6'要素を取得する。
-// 要素が見つからない場合はコンソールに"要素なし"と表示して処理を止める。
+// 値が空の場合はコンソールに"値なし"と表示して処理を止める。
 // 要素が見つかった場合は'.js-checkResult-s6'に"要素が見つかりました"と表示する。
 // ===================================
-function L4_S6() {
+function setupGuardEvents() {
     // L4-S6-1
     document
         .querySelector(".js-submitBtn-s6")
@@ -190,17 +194,18 @@ function L4_S6() {
         .querySelector(".js-checkBtn-s6")
         .addEventListener("click", function () {
             const item = document.querySelector(".js-item-s6");
-            console.log(item);
+            const value = item.textContent;
 
-            if (item.textContent == "") {
-                console.log("要素なし");
+            if (!value) {
+                console.log("値なし");
                 return;
             }
+
             document.querySelector(".js-checkResult-s6").textContent =
                 "要素が見つかりました";
         });
 }
-L4_S6();
+setupGuardEvents();
 
 // ===================================
 // L4-S7-1:
@@ -217,8 +222,55 @@ L4_S6();
 // "contactの場合"："お問い合わせ"
 // 上記以外の場合："不明"
 // ===================================
-function L4_S7() {}
-L4_S7();
+function setupSwitchEvents() {
+    // L4-S7-1
+    const select = document.querySelector(".js-select-s7");
+    const display = document.querySelector(".js-display-s7");
+
+    select.addEventListener("change", function () {
+        const value = select.value;
+
+        switch (value) {
+            case "home":
+                display.textContent = "ホーム";
+                break;
+            case "about":
+                display.textContent = "アバウト";
+                break;
+            case "contact":
+                display.textContent = "お問い合わせ";
+                break;
+            default:
+                display.textContent = "";
+        }
+    });
+
+    // L4-S7-2
+    const tabArea = document.querySelector(".js-tabArea-s7");
+    const tabButtons = tabArea.querySelectorAll(".js-tabBtn-s7");
+    const tabResult = document.querySelector(".js-tabResult-s7");
+
+    tabButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            const page = button.dataset.page;
+
+            switch (page) {
+                case "home":
+                    tabResult.textContent = "ホーム";
+                    break;
+                case "about":
+                    tabResult.textContent = "アバウト";
+                    break;
+                case "contact":
+                    tabResult.textContent = "お問い合わせ";
+                    break;
+                default:
+                    tabResult.textContent = "不明";
+            }
+        });
+    });
+}
+setupSwitchEvents();
 
 // ===================================
 // L4-S8-1:
@@ -233,8 +285,21 @@ L4_S7();
 // "いいね"なら'.js-likeStatus-s8'に"いいね済み"と表示する。
 // そうでなければ'.js-likeStatus-s8'に"未いいね"と表示する。
 // ===================================
-function L4_S8() {}
-L4_S8();
+function setupFavoriteEvents() {
+    const favoriteBtn = document.querySelector(".js-favoriteBtn-s8");
+    const likeStatus = document.querySelector(".js-likeStatus-s8");
+
+    favoriteBtn.addEventListener("click", function () {
+        // L4-S8-1
+        favoriteBtn.textContent =
+            favoriteBtn.textContent === "いいね" ? "いいね解除" : "いいね";
+
+        // L4-S8-2
+        likeStatus.textContent =
+            favoriteBtn.textContent === "いいね" ? "いいね済み" : "未いいね";
+    });
+}
+setupFavoriteEvents();
 
 // ===================================
 // L4-S9-1:
@@ -242,8 +307,22 @@ L4_S8();
 // '.js-result-s9'に"エラー：入力してください"と表示する。
 // ② 入力がある場合は"OK：送信しました"と表示する。
 // ===================================
-function L4_S9_1() {}
-L4_S9_1();
+function setupSubmitValidation() {
+    const submitBtn = document.querySelector(".js-submitBtn-s9");
+    const input = document.querySelector(".js-input-s9");
+    const result = document.querySelector(".js-result-s9");
+
+    submitBtn.addEventListener("click", function () {
+        const value = input.value;
+
+        if (!value) {
+            result.textContent = "エラー：入力してください";
+        } else {
+            result.textContent = "OK：送信しました";
+        }
+    });
+}
+setupSubmitValidation();
 
 // ===================================
 // L4-S9-2:
@@ -251,24 +330,71 @@ L4_S9_1();
 // ② ログイン中なら'.js-logoutMenu-s9'を表示し'.js-loginMenu-s9'を非表示にして'.js-loginStatus-s9'に"ログイン中"と表示する。
 // ③ 未ログインなら逆にする。
 // ===================================
-function L4_S9_2() {}
-L4_S9_2();
+function setupLoginToggle() {
+    const loginToggle = document.querySelector(".js-loginToggle-s9");
+    const logoutMenu = document.querySelector(".js-logoutMenu-s9");
+    const loginMenu = document.querySelector(".js-loginMenu-s9");
+    const loginStatus = document.querySelector(".js-loginStatus-s9");
+
+    let isLoggedIn = false;
+
+    loginToggle.addEventListener("click", function () {
+        isLoggedIn = !isLoggedIn;
+
+        if (isLoggedIn) {
+            logoutMenu.classList.remove("u-hide");
+            loginMenu.classList.add("u-hide");
+            loginStatus.textContent = "ログイン中";
+        } else {
+            logoutMenu.classList.add("u-hide");
+            loginMenu.classList.remove("u-hide");
+            loginStatus.textContent = "未ログイン";
+        }
+    });
+}
+setupLoginToggle();
 
 // ===================================
 // L4-S9-3:
 // ① '.js-openModal-s9'をクリックしたら'.js-modalOverlay-s9'から'u-hide'クラスを削除し'is-show'クラスを追加して表示する。
 // ② '.js-modalOverlay-s9'をクリックしたとき、クリックした場所が'.js-modal-s9'の外なら'is-show'クラスを削除し'u-hide'クラスを追加して非表示にする。
 // ===================================
-function L4_S9_3() {}
-L4_S9_3();
+function setupModal() {
+    const openModalBtn = document.querySelector(".js-openModal-s9");
+    const modalOverlay = document.querySelector(".js-modalOverlay-s9");
+
+    openModalBtn.addEventListener("click", function () {
+        modalOverlay.classList.remove("u-hide");
+        modalOverlay.classList.add("is-show");
+    });
+
+    modalOverlay.addEventListener("click", function (e) {
+        if (e.target === modalOverlay) {
+            modalOverlay.classList.remove("is-show");
+            modalOverlay.classList.add("u-hide");
+        }
+    });
+}
+setupModal();
 
 // ===================================
 // L4-S9-4:
 // ① '.js-accordionBtn-s9'をクリックしたとき、同じ'.js-accordion-s9'内にある'.js-accordionContent-s9'の'is-open'クラスをtoggleする。
 // ② 'is-open'があれば内容を表示し、なければ非表示にする。
 // ===================================
-function L4_S9_4() {}
-L4_S9_4();
+function setupAccordion() {
+    const accordionBtns = document.querySelectorAll(".js-accordionBtn-s9");
+
+    accordionBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            const accordion = this.closest(".js-accordion-s9");
+            const content = accordion.querySelector(".js-accordionContent-s9");
+
+            content.classList.toggle("is-open");
+        });
+    });
+}
+setupAccordion();
 
 // ===================================
 // L4-S9-5:
@@ -276,5 +402,31 @@ L4_S9_4();
 // ② すべての'.js-tabBtn-s9'から'is-active'を削除し、クリックしたボタンに'is-active'を追加する。
 // ③ すべての'.js-tabContent-s9'から'is-active'を削除し、data-contentが一致するコンテンツに'is-active'を追加する。
 // ===================================
-function L4_S9_5() {}
-L4_S9_5();
+function setupTabs() {
+    const tabBtns = document.querySelectorAll(".js-tabBtn-s9");
+
+    tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            //L4-S9-5-① クリックしたボタンのdata-id属性の値を取得:
+            const tabId = this.getAttribute("data-id");
+
+            // L4-S9-5-② すべてのタブボタンから'is-active'を削除
+            tabBtns.forEach(function (tabBtn) {
+                tabBtn.classList.remove("is-active");
+            });
+            // クリックしたボタンに'is-active'を追加
+            this.classList.add("is-active");
+
+            // L4-S9-5-③ すべての'.js-tabContent-s9'から'is-active'を削除
+            const tabContents = document.querySelectorAll(".js-tabContent-s9");
+            tabContents.forEach(function (content) {
+                content.classList.remove("is-active");
+            });
+            // 対応するコンテンツに'is-active'を追加
+            document
+                .querySelector(`.js-tabContent-s9[data-content="${tabId}"]`)
+                .classList.add("is-active");
+        });
+    });
+}
+setupTabs();
