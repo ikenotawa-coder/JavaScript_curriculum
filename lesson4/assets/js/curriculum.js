@@ -38,9 +38,9 @@ logComparisonResults();
 // ===================================
 function logLogicalOperatorResults() {
     // L4-S2-1
-    const isInStock = true;
-    const isPurchasable = true;
-    console.log(isInStock && isPurchasable);
+    const isRegistered = true;
+    const isVerified = true;
+    console.log(isRegistered && isVerified);
 
     // L4-S2-2
     const isOnSale = true;
@@ -59,16 +59,18 @@ logLogicalOperatorResults();
 //
 // L4-S3-2:
 // '.js-check-s3'のチェック状態がONの場合に'.js-checkResult-s3'要素のテキストを"認証しました。"へ変更する。
+//　チェック状態がOFFの場合に、'.js-checkResult-s3'要素のテキストを"未承認です。"へ変更する。
+//※else文は使用せずに実装してください。
 // ===================================
-function setupInputAndCheckEvents() {
+function setupInputAndCheck() {
     // L4-S3-1
     const input = document.querySelector(".js-input-s3");
-    const button = document.querySelector(".js-btn-s3");
+    const btn = document.querySelector(".js-btn-s3");
     input.addEventListener("blur", function () {
         if (input.value !== "") {
-            button.disabled = false;
+            btn.disabled = false;
         } else {
-            button.disabled = true;
+            btn.disabled = true;
         }
     });
 
@@ -79,12 +81,13 @@ function setupInputAndCheckEvents() {
     check.addEventListener("change", function () {
         if (check.checked) {
             checkResult.textContent = "認証しました。";
-        } else {
-            checkResult.textContent = "";
+            return;
         }
+
+        checkResult.textContent = "未承認です。";
     });
 }
-setupInputAndCheckEvents();
+setupInputAndCheck();
 
 // ===================================
 // L4-S4-1:
@@ -97,7 +100,7 @@ setupInputAndCheckEvents();
 // '.js-loginBtn-s4'にdisabledが付いている場合は'.js-statusText-s4'に"会員"と表示する。
 // '.js-logoutBtn-s4'にdisabledが付いている場合は"ゲスト"と表示する。
 // ===================================
-function setupLoginStatusEvents() {
+function setupLoginStatus() {
     const area = document.querySelector(".js-area-s4");
     const loginBtn = document.querySelector(".js-loginBtn-s4");
     const logoutBtn = document.querySelector(".js-logoutBtn-s4");
@@ -124,7 +127,7 @@ function setupLoginStatusEvents() {
         }
     });
 }
-setupLoginStatusEvents();
+setupLoginStatus();
 
 // ===================================
 // L4-S5-1:
@@ -136,7 +139,7 @@ setupLoginStatusEvents();
 // '.js-size-s5'で選択されている値が"Sサイズ"なら '.js-option-s5'に"在庫わずか"と表示、
 // "Mサイズ"なら"人気商品"、"Lサイズ"なら"送料無料対象"と表示する。
 // ===================================
-function setupSizeEvents() {
+function setupSize() {
     const size = document.querySelector(".js-size-s5");
     const cart = document.querySelector(".js-cart-s5");
     const option = document.querySelector(".js-option-s5");
@@ -165,7 +168,7 @@ function setupSizeEvents() {
         }
     });
 }
-setupSizeEvents();
+setupSize();
 
 // ===================================
 // L4-S6-1:
@@ -178,7 +181,7 @@ setupSizeEvents();
 // 値が空の場合はコンソールに"値なし"と表示して処理を止める。
 // 要素が見つかった場合は'.js-checkResult-s6'に"要素が見つかりました"と表示する。
 // ===================================
-function setupGuardEvents() {
+function setupGuard() {
     // L4-S6-1
     document
         .querySelector(".js-submitBtn-s6")
@@ -205,7 +208,7 @@ function setupGuardEvents() {
                 "要素が見つかりました";
         });
 }
-setupGuardEvents();
+setupGuard();
 
 // ===================================
 // L4-S7-1:
@@ -222,7 +225,7 @@ setupGuardEvents();
 // "contactの場合"："お問い合わせ"
 // 上記以外の場合："不明"
 // ===================================
-function setupSwitchEvents() {
+function setupSwitch() {
     // L4-S7-1
     const select = document.querySelector(".js-select-s7");
     const display = document.querySelector(".js-display-s7");
@@ -247,12 +250,12 @@ function setupSwitchEvents() {
 
     // L4-S7-2
     const tabArea = document.querySelector(".js-tabArea-s7");
-    const tabButtons = tabArea.querySelectorAll(".js-tabBtn-s7");
+    const tabBtns = tabArea.querySelectorAll(".js-tabBtn-s7");
     const tabResult = document.querySelector(".js-tabResult-s7");
 
-    tabButtons.forEach(function (button) {
-        button.addEventListener("click", function () {
-            const page = button.dataset.page;
+    tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            const page = btn.dataset.page;
 
             switch (page) {
                 case "home":
@@ -270,7 +273,7 @@ function setupSwitchEvents() {
         });
     });
 }
-setupSwitchEvents();
+setupSwitch();
 
 // ===================================
 // L4-S8-1:
@@ -285,7 +288,7 @@ setupSwitchEvents();
 // "いいね"なら'.js-likeStatus-s8'に"いいね済み"と表示する。
 // そうでなければ'.js-likeStatus-s8'に"未いいね"と表示する。
 // ===================================
-function setupFavoriteEvents() {
+function setupFavorite() {
     const favoriteBtn = document.querySelector(".js-favoriteBtn-s8");
     const likeStatus = document.querySelector(".js-likeStatus-s8");
 
@@ -296,10 +299,12 @@ function setupFavoriteEvents() {
 
         // L4-S8-2
         likeStatus.textContent =
-            favoriteBtn.textContent === "いいね" ? "いいね済み" : "未いいね";
+            favoriteBtn.textContent === "いいね解除"
+                ? "いいね済み"
+                : "未いいね";
     });
 }
-setupFavoriteEvents();
+setupFavorite();
 
 // ===================================
 // L4-S9-1:
